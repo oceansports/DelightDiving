@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kiểm tra khung chat</title>
+<style>
+  body{font:16px/1.55 system-ui,sans-serif;margin:0;padding:20px;max-width:760px;margin-inline:auto;background:#0b2a66;color:#fff}
+  h1{font-size:1.4rem;margin:0 0 6px}
+  p{margin:0 0 12px;opacity:.9}
+  label{display:block;font-weight:600;margin:14px 0 4px}
+  input{width:100%;padding:12px;border-radius:10px;border:0;font-size:16px}
+  button{margin:14px 10px 0 0;padding:14px 22px;border-radius:12px;border:0;font:700 16px system-ui;cursor:pointer;background:#ff9a2e;color:#07214f}
+  button.sec{background:#fff}
+  #out{margin-top:18px;background:#07173f;border-radius:12px;padding:14px;white-space:pre-wrap;word-break:break-word;font:14px/1.6 ui-monospace,Menlo,monospace;min-height:80px}
+  .ok{color:#7fe0c8}.bad{color:#ff8a8a}.info{color:#cfe0ff}
+</style>
+</head>
+<body>
+<h1>Kiểm tra khung chat</h1>
+<p>Trang này thử đúng đường đi của khung chat từ chính tên miền của bạn: dòng script trong index.html, file chat-widget.js, Worker và Google Sheet. Bấm nút bên dưới rồi gửi toàn bộ kết quả cho người hỗ trợ. Kiểm tra xong, bạn xóa file này khỏi repo.</p>
+
+<label for="api">Địa chỉ Worker (để trống thì tự đọc từ index.html)</label>
+<input id="api" placeholder="https://delight-chat.TEN-BAN.workers.dev/api/chat" inputmode="url" autocomplete="off">
+
+<button id="run">Chạy kiểm tra</button>
+<button id="copy" class="sec">Copy kết quả</button>
+<div id="out" aria-live="polite">Chưa chạy.</div>
+
+<script>
+var out = document.getElementById("out"), lines = [];
+function log(kind, text) {
+  lines.push((kind === "ok" ? "OK    " : kind === "bad" ? "LỖI  " : "      ") + text);
+  var d = document.createElement("div"); d.className = kind; d.textContent = (kind === "ok" ? "OK    " : kind === "bad" ? "LỖI  " : "      ") + text;
+  out.appendChild(d);
+}
+function reset() { lines = []; out.textContent = ""; }
+function t(ms, p) { return Promise.race([p, new Promise(function (_, no) { setTimeout(function () { no(new Error("quá " + ms / 1000 + " giây không phản hồi")); }, ms); })]); }
+
+async function run() {
+  reset();
+  var btn = document.getElementById("run"); btn.disabled = true;
+  try {
+    log("info", "Trang đang chạy ở: " + location.origin + location.pathname);
+    log("info", "Trình duyệt: " + navigator.userAgent.slice(0, 90));
+    log("info", "");
+
+    // 1. Dòng script trong index.html
+    var api = document.getElementById("api").value.trim();
+    var html = "";
+    try {
+      var r = await t(10000, fetch("index.html?nocache=" + Date.now(), { cache: "no-store" }));
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      html = await r.text();
+    } catch (e) { log("bad", "Không đọc được index.html cùng thư mục: " + e.message); }
+    if (html) {
+      var tag = (html.match(/<script[^>]*chat-widget\.js[^>]*>/i) || [])[0];
+      if (!tag) {
+        log("bad", "index.html CHƯA có dòng <script src=\"chat-widget.js\" ...>. Phải dán dòng đó ngay trên </body> và đưa index.html lên repo.");
+      } else {
+        var m = tag.match(/data-api\s*=\s*["']([^"']*)["']/i);
+        if (!m || !m[1]) {
+          log("bad", "Dòng script CHƯA có data-api, nên khung chat đang chạy chế độ giả lập (trả lời có chữ Demo). Thêm data-api=\"địa chỉ Worker/api/chat\".");
+        } else {
+          log("ok", "index.html có dòng script chat-widget.js với data-api: " + m[1]);
+          if (!/\/api\/chat\/?$/.test(m[1])) log("bad", "data-api phải kết thúc bằng /api/chat. Hiện đang là: " + m[1]);
+          if (!api) api = m[1];
+        }
+        if (/\sdata-mock/i.test(tag)) log("bad", "Dòng script có data-mock, khung chat đang ở chế độ giả lập. Xóa data-mock.");
+      }
+    }
+
+    // 2. File chat-widget.js
+    try {
+      var w = await t(10000, fetch("chat-widget.js?nocache=" + Date.now(), { cache: "no-store" }));
+      if (w.ok) log("ok", "File chat-widget.js mở được (" + (await w.text()).length + " ký tự).");
+      else log("bad", "Không mở được chat-widget.js: HTTP " + w.status + ". File phải nằm cùng thư mục với index.html trên repo.");
+    } catch (e) { log("bad", "Không mở được chat-widget.js: " + e.message); }
+
+    log("info", "");
+    if (!api) { log("bad", "Chưa biết địa chỉ Worker. Dán địa chỉ vào ô phía trên rồi chạy lại."); return; }
+    var base = api.replace(/\/api\/chat\/?$/, "").replace(/\/+$/, "");
+
+    // 3. Trang chẩn đoán của Worker
+    try {
+      var h = await t(15000, fetch(base + "/api/health", { cache: "no-store" }));
+      var hj = await h.json();
+      log(h.ok ? "ok" : "bad", "Worker /api/health trả về HTTP " + h.status);
+      log("info", "Cấu hình: " + JSON.stringify(hj.config));
+      log(/^mở được/.test(hj.knowledge) ? "ok" : "bad", "chat-knowledge: " + hj.knowledge);
+    } catch (e) { log("bad", "Không gọi được Worker tại " + base + "/api/health: " + e.message + ". Kiểm tra địa chỉ Worker."); }
+
+    // 4. Gửi một câu hỏi thật tới Worker (mất một lượt gọi Claude rất nhỏ, và ghi một dòng vào tab Chat)
+    log("info", "");
+    log("info", "Gửi câu hỏi thử tới " + api + " ...");
+    try {
+      var res = await t(40000, fetch(api, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: [{ role: "user", content: "Tour lặn trải nghiệm ở Phú Quốc giá bao nhiêu?" }], lang: "vi", loc: "pq", page: location.pathname })
+      }));
+      var data = {}; try { data = await res.json(); } catch (e) {}
+      if (res.ok && typeof data.reply === "string") {
+        log("ok", "Worker trả lời thành công. Bot nói: " + data.reply.slice(0, 220));
+      } else if (res.status === 403) {
+        log("bad", "HTTP 403: Worker từ chối tên miền này. ALLOWED_ORIGIN phải đúng là " + location.origin + " (chỉ tên miền, không có đường dẫn, không có dấu / cuối).");
+      } else if (res.status === 429) {
+        log("bad", "HTTP 429: vượt giới hạn số tin. Chờ một lúc rồi thử lại.");
+      } else if (res.status === 503) {
+        log("bad", "HTTP 503: bot đang tắt vì vượt tổng số tin trong ngày (GLOBAL_DAILY_LIMIT).");
+      } else if (res.status === 502) {
+        log("bad", "HTTP 502: Worker gọi Claude bị lỗi. Xem mục lastChatError ngay bên dưới.");
+      } else {
+        log("bad", "HTTP " + res.status + ": " + JSON.stringify(data).slice(0, 160));
+      }
+    } catch (e) {
+      log("bad", "Không gửi được tới Worker: " + e.message + ". Thường do địa chỉ sai, bị chặn CORS (sai ALLOWED_ORIGIN) hoặc mạng.");
+    }
+
+    // 5. Đọc lại trang chẩn đoán sau khi thử
+    try {
+      await new Promise(function (ok) { setTimeout(ok, 2500); });
+      var h2 = await (await t(15000, fetch(base + "/api/health", { cache: "no-store" }))).json();
+      log(h2.lastChatError ? "bad" : "ok", "lastChatError: " + (h2.lastChatError ? h2.lastChatError.hint : "không có lỗi"));
+      log(h2.lastWebhookError ? "bad" : "ok", "lastWebhookError: " + (h2.lastWebhookError ? h2.lastWebhookError.hint : "không có lỗi"));
+      log(h2.lastBlockedOrigin ? "bad" : "ok", "lastBlockedOrigin: " + (h2.lastBlockedOrigin ? h2.lastBlockedOrigin.hint : "không có yêu cầu nào bị chặn"));
+    } catch (e) { log("bad", "Không đọc lại được /api/health: " + e.message); }
+
+    log("info", "");
+    log("info", "Bước cuối: mở Google Sheet, tab Chat phải có thêm một dòng với câu hỏi vừa gửi.");
+  } finally { btn.disabled = false; }
+}
+
+document.getElementById("run").addEventListener("click", run);
+document.getElementById("copy").addEventListener("click", function () {
+  var text = lines.join("\n");
+  if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { alert("Đã copy kết quả."); }, function () { prompt("Copy đoạn này:", text); });
+  else prompt("Copy đoạn này:", text);
+});
+</script>
+</body>
+</html>
