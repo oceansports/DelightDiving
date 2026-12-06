@@ -13,7 +13,9 @@
   window.__ddChatLoaded = true;
 
   var script = document.currentScript || document.querySelector('script[src*="chat-widget"]');
-  var API = (script && script.getAttribute("data-api")) || "";
+  var API = ((script && script.getAttribute("data-api")) || "").trim();
+  // Quên gõ https:// thì trình duyệt hiểu là đường dẫn trong cùng trang và gửi nhầm vào github.io. Tự thêm vào.
+  if (API && !/^https?:\/\//i.test(API)) API = "https://" + API.replace(/^\/+/, "");
   var BRAND = (script && script.getAttribute("data-brand")) || "Delight Diving";
   var MOCK = !API || (script && script.hasAttribute("data-mock"));
   var MAX_CHARS = 500;
@@ -267,6 +269,7 @@
   }
 
   function showTyping() {
+    if (typingEl) return;
     typingEl = document.createElement("div");
     typingEl.className = "dd-m bot dd-typing";
     typingEl.innerHTML = '<span class="dd-dots"><i></i><i></i><i></i></span><span class="t"></span>';
@@ -285,6 +288,8 @@
       .replace(/\[LEAD\][\s\S]*?\[\/LEAD\]/g, "")
       .replace(/\[LEAD\][\s\S]*$/g, "")
       .replace(/\[HANDOFF\]/g, "")
+      .replace(/\*\*([^*\n]+)\*\*/g, "$1")
+      .replace(/^#{1,6}\s+/gm, "")
       .replace(/\n{3,}/g, "\n\n")
       .trim();
     return { text: out, handoff: handoff };
@@ -295,6 +300,67 @@
     busy = v;
     sendBtn.disabled = v;
     input.disabled = v;
+  }
+
+  // Tách một đoạn dài thành các đoạn ngắn (khoảng 1 đến 2 câu) để đọc tự nhiên như tin nhắn
+  function splitLong(text) {
+    text = String(text || "").trim();
+    if (!text) return [];
+    if (text.length <= 240) return [text];
+    var sentences = [], start = 0, i, ch;
+    for (i = 0; i < text.length; i++) {
+      ch = text.charAt(i);
+      if ((ch === "." || ch === "!" || ch === "?" || ch === "\u2026") && (i + 1 === text.length || /\s/.test(text.charAt(i + 1)))) {
+        sentences.push(text.slice(start, i + 1).trim());
+        start = i + 1;
+      }
+    }
+    if (start < text.length) sentences.push(text.slice(start).trim());
+    var out = [], cur = "";
+    sentences.forEach(function (p) {
+      if (!p) return;
+      if (cur && (cur + " " + p).length > 200) { out.push(cur); cur = p; }
+      else cur = cur ? cur + " " + p : p;
+    });
+    if (cur) out.push(cur);
+    return out;
+  }
+
+  /**
+   * Hiện câu trả lời thành từng tin nhắn ngắn nối tiếp nhau, như người đang gõ:
+   * đoạn đầu hiện ngay khi có, các đoạn sau cách nhau một nhịp ngắn (chỉ chờ thêm nếu máy chủ viết nhanh hơn nhịp đó).
+   */
+  function createPlayer() {
+    var queue = [], ended = false, wake = null, shown = [], lastAt = 0, tt = null;
+    function notify() { if (wake) { var w = wake; wake = null; w(); } }
+    var finished = new Promise(function (resolve) {
+      function step() {
+        clearTimeout(tt);
+        if (!queue.length) {
+          if (ended) { hideTyping(); return resolve(); }
+          wake = step;
+          if (shown.length) tt = setTimeout(showTyping, 350);   // báo "đang gõ" nếu đoạn tiếp theo chưa tới
+          return;
+        }
+        var seg = queue.shift();
+        var wait = shown.length ? Math.max(0, Math.min(900, 350 + seg.length * 6) - (Date.now() - lastAt)) : 0;
+        if (wait > 0) { showTyping(); setTimeout(reveal, wait); } else { reveal(); }
+        function reveal() {
+          hideTyping();
+          addMsg("bot", seg);
+          shown.push(seg);
+          lastAt = Date.now();
+          step();
+        }
+      }
+      step();
+    });
+    return {
+      push: function (seg) { splitLong(seg).forEach(function (x) { queue.push(x); }); notify(); },
+      end: function () { ended = true; notify(); },
+      done: finished,
+      text: function () { return shown.join("\n\n"); }
+    };
   }
 
   function send(text) {
@@ -310,69 +376,122 @@
     showTyping();
     saveHistory();
 
-    ask(text).then(function (res) {
-      hideTyping();
-      var c = cleanReply(res.reply);
-      if (!c.text) c.text = T().errGeneric;
-      history.push({ role: "assistant", content: c.text });
-      addMsg("bot", c.text);
-      if (res.handoff || c.handoff) addHandoff();
+    var player = createPlayer();
+    var handoff = false;
+    ask(text, player).then(function (res) {
+      handoff = !!(res && res.handoff);
+      player.end();
+      return player.done;
+    }).then(function () {
+      var said = player.text();
+      if (!said) { addMsg("bot", T().errGeneric); handoff = true; }
+      else history.push({ role: "assistant", content: said });
+      if (handoff) addHandoff();
       saveHistory();
-    }).catch(function (err) {
-      hideTyping();
-      var t = T();
-      var msg = err && err.code === "rate_limited" ? t.errRate : (err && err.code === "bot_off" ? t.errOff : t.errGeneric);
-      addMsg("bot", msg);
-      addHandoff();
+    }, function (err) {
+      player.end();
+      return player.done.then(function () {
+        var t = T();
+        var msg = err && err.code === "rate_limited" ? t.errRate : (err && err.code === "bot_off" ? t.errOff : t.errGeneric);
+        if (player.text()) history.push({ role: "assistant", content: player.text() });
+        addMsg("bot", msg);
+        addHandoff();
+        saveHistory();
+      });
     }).then(function () {
       setBusy(false);
       if (!isMobile()) input.focus();
     });
   }
 
-  function ask(text) {
-    if (MOCK) return mockAsk(text);
+  // Đưa một đoạn văn đầy đủ vào hàng đợi, tách theo dòng trống
+  function pushText(player, full) {
+    var c = cleanReply(full);
+    c.text.split(/\n{2,}/).forEach(function (seg) { if (seg.trim()) player.push(seg.trim()); });
+    return c.handoff;
+  }
+
+  function ask(text, player) {
+    if (MOCK) return mockAsk(text, player);
     var ctl = new AbortController();
-    var timer = setTimeout(function () { ctl.abort(); }, 30000);
+    var timer = setTimeout(function () { ctl.abort(); }, 35000);
     return fetch(API, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ messages: history.slice(-10), lang: pageLang(), loc: pageLoc(), page: location.pathname }),
+      body: JSON.stringify({ messages: history.slice(-10), lang: pageLang(), loc: pageLoc(), page: location.pathname, stream: true }),
       signal: ctl.signal
     }).then(function (r) {
-      clearTimeout(timer);
+      var ct = r.headers.get("content-type") || "";
+      if (r.ok && /ndjson/i.test(ct) && r.body && r.body.getReader) return readStream(r, player);
+      // Máy chủ cũ hoặc báo lỗi: trả JSON một lần, vẫn hiện thành từng đoạn
       return r.json().catch(function () { return {}; }).then(function (data) {
         if (!r.ok || !data || typeof data.reply !== "string") {
           var e = new Error("chat " + r.status);
           e.code = data && data.error;
           throw e;
         }
-        return data;
+        var h = pushText(player, data.reply);
+        return { handoff: !!data.handoff || h };
       });
-    }, function (e) { clearTimeout(timer); throw e; });
+    }).then(function (v) { clearTimeout(timer); return v; }, function (e) { clearTimeout(timer); throw e; });
+  }
+
+  // Nhận từng dòng JSON do Worker gửi: {"seg":"..."} cho mỗi đoạn, {"done":true,"handoff":...} khi xong, {"error":"..."} khi lỗi
+  function readStream(r, player) {
+    var reader = r.body.getReader(), dec = new TextDecoder(), buf = "", handoff = false;
+    function handle(line) {
+      line = line.trim();
+      if (!line) return;
+      var o;
+      try { o = JSON.parse(line); } catch (e) { return; }
+      if (typeof o.seg === "string") {
+        var c = cleanReply(o.seg);
+        if (c.handoff) handoff = true;
+        if (c.text) player.push(c.text);
+      } else if (o.done) {
+        if (o.handoff) handoff = true;
+      } else if (o.error) {
+        var err = new Error("stream " + o.error);
+        err.code = o.error;
+        throw err;
+      }
+    }
+    return (function pump() {
+      return reader.read().then(function (res) {
+        if (res.done) { if (buf) handle(buf); return { handoff: handoff }; }
+        buf += dec.decode(res.value, { stream: true });
+        var i;
+        while ((i = buf.indexOf("\n")) !== -1) { handle(buf.slice(0, i)); buf = buf.slice(i + 1); }
+        return pump();
+      });
+    })();
   }
 
   /* ---------- Chế độ giả lập: chỉ để xem giao diện, KHÔNG gọi Claude ---------- */
-  function mockAsk(text) {
+  function mockAsk(text, player) {
     var l = pageLang();
     var demo = { vi: "(Bản demo) ", en: "(Demo) ", ru: "(Демо) " }[l];
-    var out;
-    if (/giá|bao nhiêu|price|how much|сколько|стоим/i.test(text)) {
-      out = {
-        vi: "Tour lặn trải nghiệm ở Phú Quốc là 110 USD và lặn giải trí là 100 USD. Giá Nha Trang đang cập nhật, bạn vui lòng liên hệ trực tiếp nhé.",
-        en: "Try scuba in Phu Quoc is 110 USD and fun dive is 100 USD. Nha Trang prices are being updated, please contact us directly.",
-        ru: "Пробное погружение на Фукуоке стоит 110 USD, фан-дайвинг 100 USD. Цены в Нячанге обновляются, свяжитесь с нами напрямую."
-      }[l];
-      return delay({ reply: demo + out, handoff: true });
-    }
-    out = {
-      vi: "Mình chưa chắc về điều này, bạn vui lòng liên hệ trực tiếp để được hỗ trợ nhé.",
-      en: "I'm not sure about that, please contact us directly for help.",
-      ru: "Я не уверен в этом, пожалуйста, свяжитесь с нами напрямую."
+    var price = /giá|bao nhiêu|price|how much|сколько|стоим/i.test(text);
+    var parts = price ? {
+      vi: ["Tour lặn trải nghiệm ở Phú Quốc là 110 USD, còn lặn giải trí là 100 USD.", "Giá Nha Trang đang cập nhật, bạn vui lòng liên hệ trực tiếp nhé."],
+      en: ["Try scuba in Phu Quoc is 110 USD and fun dive is 100 USD.", "Nha Trang prices are being updated, please contact us directly."],
+      ru: ["Пробное погружение на Фукуоке стоит 110 USD, фан-дайвинг 100 USD.", "Цены в Нячанге обновляются, свяжитесь с нами напрямую."]
+    }[l] : {
+      vi: ["Mình chưa chắc về điều này.", "Bạn vui lòng liên hệ trực tiếp để được hỗ trợ nhé."],
+      en: ["I'm not sure about that.", "Please contact us directly for help."],
+      ru: ["Я не уверен в этом.", "Пожалуйста, свяжитесь с нами напрямую."]
     }[l];
-    return delay({ reply: demo + out + " [HANDOFF]", handoff: false });
+    return new Promise(function (ok) {
+      var i = 0;
+      (function next() {
+        setTimeout(function () {
+          player.push(i === 0 ? demo + parts[i] : parts[i]);
+          i++;
+          if (i < parts.length) next(); else ok({ handoff: true });
+        }, i === 0 ? 600 : 250);
+      })();
+    });
   }
-  function delay(v) { return new Promise(function (ok) { setTimeout(function () { ok(v); }, 700); }); }
 
   /* ---------- Lưu tạm hội thoại trong tab (mất khi đóng tab) ---------- */
   function saveHistory() {

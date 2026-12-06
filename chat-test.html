@@ -64,6 +64,7 @@ async function run() {
           log("bad", "Dòng script CHƯA có data-api, nên khung chat đang chạy chế độ giả lập (trả lời có chữ Demo). Thêm data-api=\"địa chỉ Worker/api/chat\".");
         } else {
           log("ok", "index.html có dòng script chat-widget.js với data-api: " + m[1]);
+          if (!/^https?:\/\//i.test(m[1])) log("bad", "data-api đang THIẾU https:// ở đầu. Không có https://, trình duyệt gửi nhầm tin nhắn vào chính trang github.io và bị lỗi 405. Sửa thành: https://" + m[1].replace(/^\/+/, ""));
           if (!/\/api\/chat\/?$/.test(m[1])) log("bad", "data-api phải kết thúc bằng /api/chat. Hiện đang là: " + m[1]);
           if (!api) api = m[1];
         }
@@ -80,6 +81,7 @@ async function run() {
 
     log("info", "");
     if (!api) { log("bad", "Chưa biết địa chỉ Worker. Dán địa chỉ vào ô phía trên rồi chạy lại."); return; }
+    if (!/^https?:\/\//i.test(api)) api = "https://" + api.replace(/^\/+/, "");   // trang kiểm tra tự thêm https:// để thử Worker
     var base = api.replace(/\/api\/chat\/?$/, "").replace(/\/+$/, "");
 
     // 3. Trang chẩn đoán của Worker
@@ -91,28 +93,64 @@ async function run() {
       log(/^mở được/.test(hj.knowledge) ? "ok" : "bad", "chat-knowledge: " + hj.knowledge);
     } catch (e) { log("bad", "Không gọi được Worker tại " + base + "/api/health: " + e.message + ". Kiểm tra địa chỉ Worker."); }
 
-    // 4. Gửi một câu hỏi thật tới Worker (mất một lượt gọi Claude rất nhỏ, và ghi một dòng vào tab Chat)
+    // 4. Gửi một câu hỏi thật tới Worker đúng cách khung chat làm (trả lời từng đoạn).
+    //    Mất một lượt gọi Claude rất nhỏ và ghi một dòng vào tab Chat.
     log("info", "");
     log("info", "Gửi câu hỏi thử tới " + api + " ...");
     try {
+      var sentAt = performance.now(), firstAt = 0, segs = [], doneObj = null, errObj = null;
       var res = await t(40000, fetch(api, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: [{ role: "user", content: "Tour lặn trải nghiệm ở Phú Quốc giá bao nhiêu?" }], lang: "vi", loc: "pq", page: location.pathname })
+        body: JSON.stringify({ messages: [{ role: "user", content: "Tour lặn trải nghiệm ở Phú Quốc giá bao nhiêu?" }], lang: "vi", loc: "pq", page: location.pathname, stream: true, debug: true })
       }));
-      var data = {}; try { data = await res.json(); } catch (e) {}
-      if (res.ok && typeof data.reply === "string") {
-        log("ok", "Worker trả lời thành công. Bot nói: " + data.reply.slice(0, 220));
-      } else if (res.status === 403) {
-        log("bad", "HTTP 403: Worker từ chối tên miền này. ALLOWED_ORIGIN phải đúng là " + location.origin + " (chỉ tên miền, không có đường dẫn, không có dấu / cuối).");
-      } else if (res.status === 429) {
-        log("bad", "HTTP 429: vượt giới hạn số tin. Chờ một lúc rồi thử lại.");
-      } else if (res.status === 503) {
-        log("bad", "HTTP 503: bot đang tắt vì vượt tổng số tin trong ngày (GLOBAL_DAILY_LIMIT).");
-      } else if (res.status === 502) {
-        log("bad", "HTTP 502: Worker gọi Claude bị lỗi. Xem mục lastChatError ngay bên dưới.");
+      var ct = res.headers.get("content-type") || "";
+      var meta = null;
+      if (res.ok && /ndjson/i.test(ct) && res.body) {
+        var reader = res.body.getReader(), dec = new TextDecoder(), buf = "";
+        for (;;) {
+          var chunk = await t(40000, reader.read());
+          if (chunk.done) break;
+          buf += dec.decode(chunk.value, { stream: true });
+          var nl;
+          while ((nl = buf.indexOf("\n")) !== -1) {
+            var line = buf.slice(0, nl).trim(); buf = buf.slice(nl + 1);
+            if (!line) continue;
+            var o = JSON.parse(line);
+            if (typeof o.seg === "string") { if (!firstAt) firstAt = performance.now(); segs.push(o.seg); }
+            else if (o.done) { doneObj = o; meta = o.meta; }
+            else if (o.error) errObj = o;
+          }
+        }
+        if (segs.length && !errObj) {
+          log("ok", "Worker trả lời thành công, chia thành " + segs.length + " đoạn:");
+          segs.forEach(function (s, i) { log("info", "  Đoạn " + (i + 1) + ": " + s.slice(0, 200)); });
+          log("info", "Đoạn đầu tiên tới sau " + Math.round(firstAt - sentAt) + " ms; trả lời đủ sau " + Math.round(performance.now() - sentAt) + " ms (tính cả mạng).");
+        } else {
+          log("bad", "Worker báo lỗi giữa chừng: " + JSON.stringify(errObj) + ". Xem mục lastChatError ngay bên dưới.");
+        }
       } else {
-        log("bad", "HTTP " + res.status + ": " + JSON.stringify(data).slice(0, 160));
+        var data = {}; try { data = await res.json(); } catch (e) {}
+        if (res.ok && typeof data.reply === "string") {
+          meta = data.meta;
+          log("ok", "Worker trả lời thành công nhưng theo kiểu cũ (một lần, không chia đoạn). Hãy dán lại worker.js mới. Bot nói: " + data.reply.slice(0, 200));
+          log("info", "Trả lời đủ sau " + Math.round(performance.now() - sentAt) + " ms (tính cả mạng).");
+        } else if (res.status === 403) {
+          log("bad", "HTTP 403: Worker từ chối tên miền này. ALLOWED_ORIGIN phải đúng là " + location.origin + " (chỉ tên miền, không có đường dẫn, không có dấu / cuối).");
+        } else if (res.status === 429) {
+          log("bad", "HTTP 429: vượt giới hạn số tin. Chờ một lúc rồi thử lại.");
+        } else if (res.status === 503) {
+          log("bad", "HTTP 503: bot đang tắt vì vượt tổng số tin trong ngày (GLOBAL_DAILY_LIMIT).");
+        } else if (res.status === 502) {
+          log("bad", "HTTP 502: Worker gọi Claude bị lỗi. Xem mục lastChatError ngay bên dưới.");
+        } else {
+          log("bad", "HTTP " + res.status + ": " + JSON.stringify(data).slice(0, 160));
+        }
+      }
+      if (meta) {
+        var mm = meta.ms, uu = meta.usage;
+        log("info", "Trong Worker: kiểm tra giới hạn " + mm.limits + " ms, tải dữ liệu " + mm.knowledge + " ms, đoạn đầu của Claude " + (mm.first || "n/a") + " ms, tổng " + mm.total + " ms");
+        log("info", "Token: vào " + uu.input + ", ra " + uu.output + ", đọc từ cache " + (uu.cache_read || 0) + ", ghi cache " + (uu.cache_write || 0) + " | model " + meta.model + ", effort " + meta.effort);
       }
     } catch (e) {
       log("bad", "Không gửi được tới Worker: " + e.message + ". Thường do địa chỉ sai, bị chặn CORS (sai ALLOWED_ORIGIN) hoặc mạng.");
