@@ -417,7 +417,8 @@
     var timer = setTimeout(function () { ctl.abort(); }, 35000);
     return fetch(API, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      // text/plain là kiểu "đơn giản" nên trình duyệt không phải gửi thêm một lượt hỏi quyền (preflight) trước, đỡ chậm hơn. Worker vẫn đọc như JSON.
+      headers: { "Content-Type": "text/plain;charset=UTF-8" },
       body: JSON.stringify({ messages: history.slice(-10), lang: pageLang(), loc: pageLoc(), page: location.pathname, stream: true }),
       signal: ctl.signal
     }).then(function (r) {
@@ -526,7 +527,16 @@
     }
   }
 
+  var warmed = false;
+  function warmUp() {
+    // Khi khách mở chat: mở sẵn kết nối và nạp sẵn dữ liệu bot bên Worker, để tin đầu tiên trả lời nhanh hơn
+    if (warmed || MOCK) return;
+    warmed = true;
+    try { fetch(API.replace(/\/api\/chat\/?$/, "/api/ping"), { mode: "cors", cache: "no-store" }).catch(function () {}); } catch (e) {}
+  }
+
   function openChat() {
+    warmUp();
     panel.hidden = false;
     bubble.hidden = true;
     bubble.setAttribute("aria-expanded", "true");
