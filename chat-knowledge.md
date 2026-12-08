@@ -1,16 +1,21 @@
 <!--
-GHI CHÚ CHO CHỦ TRANG (phần trong dấu chú thích này bot KHÔNG nhìn thấy). Bản này gộp chat-knowledge.md cũ với văn bản chi tiết bạn gửi.
+GHI CHÚ CHO CHỦ TRANG (phần trong dấu chú thích này bot KHÔNG nhìn thấy).
+Bản này gộp: chat-knowledge.md cũ + văn bản chi tiết Phú Quốc bạn gửi trước + tài liệu "Everything Mia knows" (Talay, ngày 2/12).
 
-CẦN BẠN XÁC NHẬN, vì hai nguồn đang khác nhau:
-1. Diver Stress and Rescue: bảng giá trên trang web ghi 520 USD (6 ca lặn, 3 ngày biển), văn bản mới ghi 360 USD (không gồm React Right) hoặc 480 USD (gồm React Right). Bản này dùng giá của văn bản mới. Bạn nên sửa bảng giá trên trang cho khớp. Trong lúc chưa sửa, bot được dặn: nếu khách nói thấy giá khác trên trang thì mời liên hệ xác nhận.
-2. Giờ về: tờ rơi ghi "khoảng 3 giờ chiều", văn bản mới ghi 2 đến 3 giờ chiều. Bản này dùng "khoảng 2 đến 3 giờ chiều".
-3. "Warm weather 28-30 degrees" trong văn bản gốc không rõ là nhiệt độ nước hay không khí. Bản này ghi nguyên "28 đến 30 độ". Nếu là nhiệt độ nước, sửa lại cho rõ.
-4. Các khóa chuyên môn (Specialties) giờ có giá cụ thể (210 và 270 USD), trong khi bảng giá trên trang ghi "phụ thuộc chương trình". Bạn có thể cập nhật bảng trên trang.
-5. Bữa ăn: Lặn trải nghiệm ghi "bữa trưa, trà, cà phê" (không ghi trái cây); Lặn giải trí và Snorkeling ghi "nước uống, trà, cà phê, trái cây, bữa trưa". Bản này giữ đúng từng mục.
-6. Toàn bộ thông tin chi tiết mới (điểm lặn Kim Quy, Gầm Ghì, Mây Rút, giờ trung tâm, giá chuyên môn...) là của Phú Quốc. Nha Trang vẫn chỉ có giờ khởi hành, giờ về, và giá "đang cập nhật".
-7. Còn thiếu (bot sẽ mời khách liên hệ): tuổi tối thiểu của Lặn trải nghiệm, Lặn giải trí và Open Water, cần mang gì, sức khỏe, chính sách hủy và đặt cọc, địa chỉ trung tâm, phụ phí Nitrox, giá thêm một ca ôn tập vào khóa Advanced. Điền thông tin thật vào mục cuối khi bạn chắc chắn.
+ĐÃ ĐƯỢC TÀI LIỆU MỚI XÁC NHẬN (các mâu thuẫn cũ đã hết):
+- Diver Stress and Rescue là 360 USD (không React Right) hoặc 480 USD (có React Right). Bảng giá trên trang web đang ghi 520 USD, bạn nên sửa bảng cho khớp.
+- Giờ về là khoảng 2 đến 3 giờ chiều (trang web đang ghi khoảng 3 giờ chiều).
+- "28 đến 30 độ" là nhiệt độ nước. Tầm nhìn 5 đến 10 mét.
+- Phụ phí Nitrox: không có. Khóa Advanced Adventurer đã gồm ca lặn Nitrox. Giá các khóa chuyên môn (210 và 270 USD) trang web còn ghi "phụ thuộc chương trình", bạn nên cập nhật.
+- Số +84 78 339 5163 (số thứ hai trong tờ rơi) là hotline của trung tâm Nha Trang. Số +84 77 777 7074 là WhatsApp và Zalo của Phú Quốc. Nếu muốn, các nút Gọi/Zalo/WhatsApp của trang có thể đổi số theo điểm lặn.
 
-Số điện thoại lấy từ các nút Gọi, Zalo, WhatsApp hiện có trên trang. Tờ rơi còn một số khác (+84 783 395 163), hãy xác nhận số nào còn dùng.
+VẪN CÒN MÂU THUẪN, CẦN BẠN XÁC NHẬN:
+1. Độ sâu tối đa của Lặn trải nghiệm: tờ rơi ghi 10 mét, tài liệu Talay ghi 12 mét. Bản này dùng 10 mét (an toàn hơn).
+2. Kinh nghiệm: tờ rơi ghi huấn luyện viên có hơn 10 năm kinh nghiệm, tài liệu Talay ghi trung tâm hoạt động hơn 15 năm tại Việt Nam. Bản này ghi cả hai, đúng nguyên văn từng nguồn.
+3. Lặn trải nghiệm: bản trước ghi bữa trưa, trà, cà phê. Tài liệu mới ghi thêm nước uống và trái cây. Bản này dùng tài liệu mới.
+
+CÒN THIẾU (bot nói thật là chưa có, vẫn giúp bằng thông tin liên quan, chỉ chuyển người thật khi cần): chính sách hủy và đổi lịch, thời tiết xấu thì hoàn cọc hay đổi ngày, thanh toán bằng tiền đồng, đón ngoài trung tâm Phú Quốc và giá đón, gói nhiều ca lặn, Junior Open Water giá, chương trình trẻ em, tàu riêng, Divemaster, ngày nghỉ của tàu, ngày bắt đầu khóa học, vị trí hồ bơi, số khách tối đa mỗi tàu, tháng biển động, ngày lễ Tết, tối thiểu bao nhiêu người thì tàu chạy, đi cùng người không lặn, giảm giá khi tự mang đồ, thuê máy tính lặn hoặc đèn hoặc GoPro, lặn đêm hoặc ca thứ ba cho người đã có chứng chỉ, Nitrox cho lặn giải trí, eLearning, mẫu khám sức khỏe, giới hạn tuổi trên, say sóng, khách sạn gần cửa hàng, bảo hiểm cho lặn giải trí, ngôn ngữ nhân viên trên tàu, giờ nhân viên trả lời (tài liệu Talay giả định 7:00 đến 21:00, chưa xác nhận), toàn bộ giá Nha Trang.
+
 File này công khai trên github.io, không đưa thông tin riêng tư vào.
 -->
 
@@ -18,161 +23,122 @@ File này công khai trên github.io, không đưa thông tin riêng tư vào.
 
 ## Cách gọi tên (khách có thể dùng nhiều cách nói)
 - Lặn trải nghiệm = Try Scuba = lặn thử = Discover Scuba = пробное погружение. Dành cho người chưa có chứng chỉ.
-- Lặn giải trí = Fun Dive = фан-дайвинг. Dành cho người đã có chứng chỉ.
-- Snorkeling = bơi ống thở = bơi lặn ngắm san hô = снорклинг. Không cần chứng chỉ.
-- Open Water Diver (OWD) = khóa lặn bình khí cơ bản = lấy chứng chỉ lặn đầu tiên.
-- Advanced Adventurer (AA) = khóa lặn nâng cao.
-- Specialty = khóa chuyên môn. Refresher = khóa ôn tập. Diver Stress and Rescue = khóa lặn cứu hộ.
-- Mọi giá đều tính bằng USD, mỗi người. Dữ liệu không có bảng giá bằng tiền Việt, nếu khách hỏi đổi tiền thì mời liên hệ để nhân viên báo.
+- Lặn giải trí = Fun Dive = фан-дайвинг. Dành cho người đã có chứng chỉ lặn.
+- Snorkeling = bơi ống thở = снорклинг. Không cần chứng chỉ.
+- Open Water Diver (OWD) = khóa lấy chứng chỉ lặn đầu tiên. Advanced Adventurer (AA) = khóa lặn nâng cao. Specialty = khóa chuyên môn. Refresher = khóa ôn tập. Diver Stress and Rescue = khóa lặn cứu hộ.
+- Mọi giá tính bằng USD, mỗi người. Không tự quy đổi ra tiền đồng, thanh toán bằng đồng do nhân viên xác nhận.
 
-## Giới thiệu
-- Delight Diving là trung tâm lặn được cấp chứng chỉ quốc tế SSI (SSI Certified Dive Center), hoạt động tại Phú Quốc và Nha Trang.
-- Hơn 10 năm kinh nghiệm của huấn luyện viên lặn, hơn 400 tour và khóa học đã thực hiện, 95% khách phản hồi tích cực.
-- Phù hợp cho cả người mới bắt đầu lẫn người lặn chuyên nghiệp.
-- Trên trang web, khách chọn điểm lặn Phú Quốc hoặc Nha Trang bằng hai nút lớn ở đầu trang. Giờ và giá khác nhau theo điểm lặn.
-- Điểm lặn trong ngày phụ thuộc vào thời tiết và tầm nhìn dưới nước.
-
-## Trung tâm tại Phú Quốc và cách gặp trực tiếp
-- Ban ngày đội ngũ ra biển nên trung tâm ở Phú Quốc thường không có người trực.
-- Khách cần hỗ trợ thì gọi số điện thoại ghi trên biển hiệu của trung tâm, hoặc ghé trực tiếp sau 4 giờ chiều.
-- Dữ liệu chưa có địa chỉ cụ thể của trung tâm. Khách hỏi địa chỉ thì mời liên hệ để nhân viên gửi.
+## Giới thiệu và hai trung tâm
+- Delight Diving là trung tâm lặn SSI (SSI Certified Dive Center), hơn 15 năm hoạt động tại Việt Nam. Huấn luyện viên có hơn 10 năm kinh nghiệm, hơn 400 tour và khóa học đã thực hiện, 95% khách phản hồi tích cực. Phù hợp cả người mới lẫn người lặn chuyên nghiệp.
+- Phú Quốc: cửa hàng ở 91/5 đường Trần Hưng Đạo, Phú Quốc. Mùa đông khách nhất từ tháng 10 đến tháng 5. Ban ngày đội ngũ ra biển nên cửa hàng không có người trực. Khách có thể ghé sau 4 giờ chiều hoặc gọi số điện thoại ghi trên biển hiệu.
+- Nha Trang: trung tâm ở 23/8 đường Thủy Xương, Nha Trang, hotline +84 78 339 5163. Có giá và chương trình riêng.
+- Trên trang web, khách chọn Phú Quốc hoặc Nha Trang bằng hai nút lớn ở đầu trang. Giờ và giá khác nhau theo điểm lặn.
+- Nhân viên nói tiếng Anh và tiếng Việt (ngôn ngữ khác thì nhân viên xác nhận).
 
 ## Quy ước về hai điểm lặn
-- Phần lớn thông tin chi tiết bên dưới (tên điểm lặn, khu vực đón, bảng giá, ưu đãi) là của PHÚ QUỐC.
-- Nha Trang chỉ có: giờ khởi hành, giờ về, và mô tả chung các tour giống Phú Quốc (độ sâu tối đa, thời lượng mỗi lần lặn). Giá Nha Trang đang cập nhật.
-- Khách hỏi chi tiết khác về Nha Trang: nói chưa có thông tin và mời liên hệ.
+- Phần lớn thông tin chi tiết bên dưới (bảng giá, điểm lặn, khu vực đón, tuổi, đặt cọc, ưu đãi) là của PHÚ QUỐC.
+- Nha Trang chỉ có: giờ khởi hành, giờ về, địa chỉ, hotline và mô tả chung các tour. Giá Nha Trang đang cập nhật.
+- Khách hỏi chi tiết khác về Nha Trang (điểm lặn, khu vực đón, đặt cọc...): nói thật là mình chưa có thông tin riêng cho Nha Trang, nêu phần đã biết, hỏi thêm nhu cầu. Chỉ mời liên hệ khi khách cần xác nhận chi tiết.
 
-## CÁC TOUR (mỗi tour 1 ngày)
+## Một ngày đi tour ở Phú Quốc (mỗi tour 1 ngày, 2 lần lặn)
+- Tàu đi mỗi ngày một chuyến. Đón tại khách sạn trong khu trung tâm Phú Quốc khoảng 8:00 đến 8:30 sáng (đã gồm trong giá). Buổi sáng đến chiều lặn 2 lần ở 2 điểm lặn phía nam đảo, ăn trưa trên tàu. Về lại khách sạn khoảng 2 đến 3 giờ chiều (đã gồm đưa về). Nhân viên xác nhận giờ đón cụ thể.
+- Điểm lặn được chọn theo thời tiết trong ngày để có tầm nhìn tốt nhất và dòng chảy ít nhất, ví dụ Kim Quy, Gầm Ghì, Mây Rút; ngoài ra có Hòn Đồi Mồi, Hòn Khô, Hòn Rời ở quần đảo An Thới. Không hứa trước điểm lặn nào. Tàu có ra khơi hay không và lặn ở đâu do nhân viên quyết định ngay trong ngày vì an toàn.
+- Điều kiện thường gặp: nước ấm 28 đến 30 độ C, tầm nhìn 5 đến 10 mét, rạn san hô đẹp, sinh vật macro (thỏ biển nudibranch, tôm hải quỳ, cá bọ cạp). Không có động vật lớn như cá mập hay cá đuối manta, không được hứa là sẽ thấy.
+- Nha Trang: khởi hành 7:00 đến 7:30 sáng, về khoảng 2:00 chiều, 1 ngày 2 lần lặn.
 
-### Lặn trải nghiệm (Try Scuba), cho người CHƯA có chứng chỉ
-- Phú Quốc: đón tại khách sạn 8:00 đến 8:30 sáng, kết thúc và đưa về khách sạn khoảng 2 đến 3 giờ chiều.
-- 1 ngày, 2 lần lặn. Mỗi lần lặn 25 đến 30 phút, kèm 1 kèm 1 với huấn luyện viên có chứng chỉ. Độ sâu tối đa 10 mét.
-- Trên tàu ra điểm lặn, huấn luyện viên hướng dẫn các kỹ năng cơ bản: ký hiệu tay để giao tiếp dưới nước, kỹ thuật thở, cân bằng áp suất tai.
-- Trước khi lặn, khách tập các kỹ năng này trên mặt nước đến khi thấy thoải mái, sau đó huấn luyện viên dẫn xuống nước dần dần.
-- Giá: 110 USD mỗi người (2 lần lặn).
-- Đã bao gồm: đón và đưa về khách sạn (trong trung tâm Phú Quốc), toàn bộ thiết bị lặn, tàu ra điểm lặn, bữa trưa trên tàu, trà và cà phê.
+## Các tour và khóa học ở Phú Quốc
+Mỗi dòng ghi: giá (USD) | đặt cọc online | tuổi tối thiểu | nội dung.
 
-### Lặn giải trí (Fun Dive), cho người ĐÃ có chứng chỉ lặn (Open Water trở lên)
-- Khám phá các điểm lặn phía nam Phú Quốc. Phú Quốc: đón tại khách sạn trung tâm 8:00 đến 8:30 sáng, về khoảng 2 đến 3 giờ chiều.
-- 1 ngày, 2 lần lặn tại 2 điểm lặn khác nhau. Mỗi lần lặn 45 đến 50 phút.
-- Nhóm 2 đến 4 thợ lặn cho mỗi huấn luyện viên hoặc divemaster, để an toàn và được chăm sóc riêng.
-- Điểm lặn được chọn theo thời tiết để có tầm nhìn tốt nhất và dòng chảy ít nhất. Có thể gồm Kim Quy, Gầm Ghì, Mây Rút và các điểm khác.
-- Điều kiện thường gặp: rạn san hô đẹp, sinh vật macro như thỏ biển (nudibranch), tôm hải quỳ, cá bọ cạp. Thời tiết ấm 28 đến 30 độ, tầm nhìn 5 đến 10 mét. Không có động vật lớn như cá mập hay cá đuối manta.
-- Giá: 100 USD mỗi người (2 lần lặn).
-- Đã bao gồm: đón và đưa về khách sạn (trong trung tâm Phú Quốc), toàn bộ thiết bị lặn, tàu ra điểm lặn, nước uống, trà, cà phê, trái cây và bữa trưa trên tàu.
+### Tour
+- Lặn trải nghiệm (Try Scuba), cho người chưa có chứng chỉ: 110 | 11 | 8 tuổi (dưới 10 tuổi nhân viên xác nhận). 2 lần lặn, mỗi lần 25 đến 30 phút, 1 kèm 1 với huấn luyện viên có chứng chỉ, độ sâu tối đa 10 mét. Trên tàu huấn luyện viên hướng dẫn ký hiệu tay, kỹ thuật thở, cân bằng áp suất tai, rồi khách tập trên mặt nước đến khi thoải mái mới xuống nước dần dần. Cần khai mẫu sức khỏe.
+- Lặn giải trí (Fun Dive), cho người đã có chứng chỉ (bất kỳ hệ thống nào, kể cả PADI, mang theo thẻ chứng chỉ): 100 | 10 | 10 tuổi. 2 lần lặn 45 đến 50 phút tại 2 điểm, nhóm 2 đến 4 thợ lặn cho mỗi huấn luyện viên hoặc divemaster, độ sâu trong giới hạn chứng chỉ. Hơn một năm chưa lặn thì nên chọn khóa Refresher.
+- Snorkeling: 50 | 5 | 5 tuổi. Bơi tại 2 điểm chọn theo thời tiết (quanh đảo Đầm Bấy, đảo Rơm, Kim Quy, Gầm Ghì, Mây Rút hoặc đảo khác). Phù hợp mọi lứa tuổi từ 5 tuổi, người mới và gia đình.
+- Scuba Refresher (khóa ôn tập, 1 ngày, 2 lần lặn), cho người đã có Open Water lâu chưa lặn: 110 | 11 | 10 tuổi. Ôn kỹ năng với huấn luyện viên.
+- Tour riêng (private) cho 1 đến 4 khách, gói nhiều ca lặn (4, 6, 10 ca): nhân viên báo giá riêng, không đặt online.
 
-### Bơi snorkeling, không cần chứng chỉ
-- 1 ngày, bơi tại 2 điểm khác nhau quanh đảo Đầm Bấy (đảo Tre) và đảo Rơm, Kim Quy, Gầm Ghì, Mây Rút hoặc các đảo khác, tùy thời tiết.
-- Phù hợp mọi lứa tuổi, kể cả người mới và gia đình.
-- Giá: 50 USD mỗi người.
-- Đã bao gồm: đón và đưa về khách sạn (trong trung tâm Phú Quốc), đồ snorkeling (kính, ống thở, chân vịt), tàu ra điểm bơi, nước uống, trà, cà phê, trái cây và bữa trưa trên tàu.
+### Khóa học SSI
+- Open Water Diver (khóa lấy chứng chỉ đầu tiên): 390 | 39 | 10 tuổi. 3 ngày, 4 ca lặn, độ sâu tối đa 18 mét. Ngày 1 học trong hồ bơi 8:00 đến 12:00, ngày 2 và 3 lặn biển (đi 8:00 đến 8:30 sáng, về khoảng 3 giờ chiều, giờ đón tùy khu vực). Không cần chứng chỉ trước, khuyến khích biết bơi cơ bản, cần khai mẫu sức khỏe. Trang chi tiết: https://delightdiving.com/courses/open-scuba-diving/
+- Advanced Adventurer: 370 | 37 | 10 tuổi. 2 ngày, 5 ca lặn, độ sâu tối đa 30 mét, cần có Open Water. 3 ca bắt buộc: Perfect Buoyancy, Navigation, Deep (tối đa 30 mét). 2 ca tùy chọn trong Photo and Video, Search and Recovery, Nitrox. Ca Nitrox đã gồm trong giá, không phụ phí. Hơn một năm chưa lặn có thể thêm một ca ôn tập (chưa có giá riêng).
+- Chuyên môn (Specialty), cần có Open Water: Deep Diving 270 | 27 | 15 tuổi (2 ngày, 3 ca, độ sâu 18 đến 40 mét, tính lượng khí). Perfect Buoyancy, Navigation, Enriched Air Nitrox (32 đến 40 phần trăm oxy), Night and Limited Visibility, Photo and Video: mỗi khóa 210 | 21 | 10 tuổi (1 ngày, 2 ca). Hoàn thành 2 chuyên môn cùng 12 ca đã ghi log nhận SSI Specialty Diver, 4 chuyên môn cùng 24 ca nhận SSI Advanced Open Water Diver. Trang chi tiết: https://delightdiving.com/courses/specialty-dive-programs/
+- Diver Stress and Rescue (lặn cứu hộ), cần có Open Water: 360 | 36 | 12 tuổi (3 ngày: ngày 1 hồ bơi, ngày 2 và 3 lặn biển, 6 ca, không gồm React Right). Bản kèm chứng chỉ sơ cứu SSI React Right: 480 | 48 | 12 tuổi (3 đến 4 ngày).
+- Junior Open Water từ 10 tuổi (tối đa 12 mét đến khi 12 tuổi), có đồ lặn cỡ trẻ em: chưa có giá, nhân viên báo.
+- Độ sâu tối đa theo chứng chỉ: Open Water 18 mét, Advanced 30 mét, chuyên môn Deep 40 mét.
 
-### Tour riêng (private)
-- Có tour lặn riêng cho nhóm nhỏ từ 1 đến 4 khách. Cần liên hệ trực tiếp để biết thêm thông tin.
+## Giá đã bao gồm
+- Tour (Lặn trải nghiệm, Lặn giải trí, Snorkeling, Refresher): đón và đưa về khách sạn trong trung tâm Phú Quốc, toàn bộ thiết bị lặn (Snorkeling: kính, ống thở, chân vịt), tàu ra điểm lặn, bữa trưa trên tàu, nước uống, trà, cà phê, trái cây. Có phí khu bảo tồn biển nếu áp dụng.
+- Khóa học: giáo trình điện tử SSI (nhiều ngôn ngữ), xe đưa đón trong trung tâm thành phố, toàn bộ thiết bị lặn cả khóa, phí hồ bơi và tàu (gồm bữa trưa, nước, trà, cà phê, trái cây), phí cấp chứng chỉ SSI, bảo hiểm lặn DiveAssure trong thời gian khóa.
+- Không gồm: chỗ ở, đón ngoài trung tâm Phú Quốc (nhân viên xác nhận).
 
-## Lịch trình tour
-- Phú Quốc: khởi hành 8:00 đến 8:30 sáng (đón tại khách sạn), về khoảng 2 đến 3 giờ chiều. 1 ngày, 2 lần lặn.
-- Nha Trang: khởi hành 7:00 đến 7:30 sáng, về khoảng 2:00 chiều. 1 ngày, 2 lần lặn.
-- Giờ đón tại khách sạn có thể khác nhau tùy khu vực. Nhân viên xác nhận giờ đón cụ thể khi đặt.
+## Giảm giá
+- Giảm 10 phần trăm khi từ 2 người trở lên đặt cùng nhau. Đăng ký từ 2 khóa chuyên môn thì mỗi khóa giảm 10 phần trăm. Hai loại giảm giá không cộng dồn.
+- Nhân viên áp dụng giảm giá tại trung tâm, đường link đặt chỗ vẫn hiện giá thường. Khách có thể tính thử: tổng giá nhân 0,9, nói rõ nhân viên là người xác nhận.
+- Gói nhiều ca lặn, tour riêng: nhân viên báo giá. Không tự hứa giảm giá nào khác.
 
-## KHÓA HỌC SSI (Phú Quốc)
+## Đặt chỗ và thanh toán
+- Khách đặt cọc online bằng thẻ, tính theo USD, bằng 10 phần trăm giá (làm tròn lên đến đô la kế tiếp, xem số tiền cọc ở từng sản phẩm). Phần còn lại trả tại trung tâm, ưu tiên tiền mặt. Trả phần còn lại bằng thẻ phụ thu 3 phần trăm. Trả bằng tiền đồng: nhân viên xác nhận.
+- Nhiều hoạt động hoặc nhiều ngày có thể gộp trong một lần đặt, mỗi ngày một ngày cụ thể. Với khóa SSI, khách điền thêm thông tin để đăng ký học viên với SSI.
+- Đặt online cho ngày mai đóng lúc 18:00, sau giờ đó nhân viên xử lý. Chat này không gửi được link đặt chỗ, khi khách muốn đặt thì xin thông tin theo quy tắc đặt tour để nhân viên xác nhận và hướng dẫn đặt cọc.
+- Chỗ trống một ngày cụ thể, tour Nha Trang, gói nhiều ca lặn, tour riêng: do nhân viên xác nhận.
 
-### Open Water Diver (khóa lấy chứng chỉ lặn đầu tiên)
-- 3 ngày. Giá 390 USD mỗi khóa. Độ sâu tối đa 18 mét. 4 ca lặn.
-- Không cần chứng chỉ trước đó. Khuyến khích biết bơi cơ bản.
-- Ngày 1 (học trong hồ bơi, 8:00 đến 12:00): học kiến thức nền và luyện kỹ năng trong hồ bơi ở Phú Quốc.
-- Ngày 2 và 3 (lặn biển): luyện các kỹ năng lặn thiết yếu dưới biển, có huấn luyện viên giám sát. Đi 8:00 đến 8:30 sáng, kết thúc khoảng 3 giờ chiều. Giờ đón khách sạn tùy khu vực.
-- Đã bao gồm: giáo trình học trực tuyến (nhiều ngôn ngữ), xe đưa đón (trong trung tâm thành phố), toàn bộ thiết bị lặn trong cả khóa, phí hồ bơi và tàu (gồm nước uống, trà, cà phê, trái cây, bữa trưa), phí cấp chứng chỉ SSI, bảo hiểm DiveAssure.
-- Trang chi tiết: https://delightdiving.com/courses/open-scuba-diving/
-
-### Advanced Adventurer (lặn nâng cao)
-- 2 ngày, 5 ca lặn. Giá 370 USD. Độ sâu tối đa 30 mét. Tuổi tối thiểu 10. Điều kiện: có chứng chỉ Open Water Diver.
-- Cho phép thử nhiều chuyên môn trước khi quyết định học đầy đủ.
-- 3 ca lặn bắt buộc: Perfect Buoyancy (kiểm soát độ nổi), Navigation (định hướng), Deep Dive (lặn sâu, tối đa 30 mét).
-- 2 ca lặn tùy chọn, chọn trong: Photo and Video (chụp ảnh, quay phim), Search and Recovery (tìm kiếm và trục vớt), Nitrox (có phụ phí).
-- Nếu đã hơn một năm chưa lặn, có thể thêm một ca ôn tập (refresher).
-- Đã bao gồm: giáo trình trực tuyến, xe đưa đón (trong trung tâm thành phố), toàn bộ thiết bị trong cả khóa, phí hồ bơi và tàu (gồm nước uống, trà, cà phê, trái cây, bữa trưa), phí cấp chứng chỉ SSI, bảo hiểm DiveAssure.
-
-### Các khóa chuyên môn SSI (Specialty)
-- Bắt đầu được ngay sau khóa Open Water. Hoàn thành 2 chuyên môn cùng 12 ca lặn đã ghi log: nhận SSI Specialty Diver. Hoàn thành 4 chuyên môn cùng 24 ca lặn đã ghi log: nhận SSI Advanced Open Water Diver.
-- Danh sách và giá (USD, mỗi người):
-  - Deep Diving (lặn sâu): 2 ngày, 3 ca lặn, 270 USD. Lặn an toàn ở độ sâu 18 đến 40 mét, học tính lượng khí tiêu thụ.
-  - Perfect Buoyancy (kiểm soát độ nổi): 1 ngày, 2 ca lặn, 210 USD. Hữu ích cho việc chụp ảnh dưới nước.
-  - Navigation (định hướng): 1 ngày, 2 ca lặn, 210 USD. Định hướng bằng la bàn và dấu hiệu tự nhiên.
-  - Enriched Air Nitrox (EAN): 1 ngày, 2 ca lặn, 210 USD. Lặn với khí giàu oxy 32 đến 40 phần trăm để kéo dài thời gian lặn và rút ngắn thời gian nghỉ trên mặt nước.
-  - Night Diving and Limited Visibility (lặn đêm và tầm nhìn hạn chế): 1 ngày, 2 ca lặn, 210 USD.
-  - Photo and Video (chụp ảnh và quay phim dưới nước): 1 ngày, 2 ca lặn, 210 USD.
-- Điều kiện: có chứng chỉ Open Water Diver. Tuổi tối thiểu: Deep Diving 15 tuổi, các chuyên môn khác 10 tuổi.
-- Đã bao gồm: giáo trình trực tuyến, xe đưa đón (trong trung tâm thành phố), toàn bộ thiết bị lặn, phí hồ bơi và tàu (gồm nước uống, trà, cà phê, trái cây, bữa trưa), phí cấp chứng chỉ SSI, bảo hiểm DiveAssure.
-- Ưu đãi do trung tâm công bố: giảm 10 phần trăm khi đăng ký từ 2 chuyên môn trở lên.
-- Trang chi tiết: https://delightdiving.com/courses/specialty-dive-programs/
-
-### Scuba Refresher (khóa ôn tập)
-- Dành cho người lâu chưa lặn. 1 ngày, 2 ca lặn. Điều kiện: có chứng chỉ Open Water Diver.
-- Ôn lại quy trình an toàn, cách dùng thiết bị và kỹ thuật dưới nước để lấy lại sự tự tin.
-- Giá: 110 USD.
-- Đã bao gồm: xe đưa đón (trong trung tâm thành phố), toàn bộ thiết bị lặn, phí hồ bơi và tàu (gồm nước uống, trà, cà phê, trái cây, bữa trưa).
-
-### Diver Stress and Rescue (lặn cứu hộ)
-- Giúp thợ lặn phòng ngừa, nhận biết và xử lý căng thẳng, nâng cao kỹ năng tự cứu và biết cách hỗ trợ thợ lặn khác trong tình huống khẩn cấp.
-- 3 ngày. Ngày 1 tập trong hồ bơi. Ngày 2 và 3 lặn biển.
-- Giá: 360 USD mỗi người cho khóa SSI Diver Stress and Rescue (KHÔNG gồm chứng chỉ React Right). 480 USD mỗi người cho khóa Diver Stress and Rescue kèm chứng chỉ SSI React Right.
-- Đã bao gồm: giáo trình số của SSI (nhiều ngôn ngữ), đưa đón khách sạn (trong trung tâm thành phố), toàn bộ thiết bị lặn, phí tập trong hồ bơi, tàu ra điểm lặn, bữa trưa, trà, cà phê và nước uống trên tàu, phí cấp chứng chỉ quốc tế SSI, bảo hiểm DiveAssure suốt khóa.
-- Nếu khách nói trên trang web thấy giá khác (ví dụ 520 USD): nói giá có thể đã thay đổi, mời khách liên hệ để xác nhận giá chính xác.
-
-## Tóm tắt giá Phú Quốc (USD, mỗi người)
-- Tour: Lặn trải nghiệm 110 (2 ca). Lặn giải trí 100 (2 ca). Snorkeling 50.
-- Khóa: Open Water Diver 390. Advanced Adventurer 370. Refresher 110. Diver Stress and Rescue 360 (không React Right) hoặc 480 (có React Right).
-- Chuyên môn: Deep Diving 270. Perfect Buoyancy, Navigation, Nitrox, Night Diving and Limited Visibility, Photo and Video: mỗi khóa 210.
+## Quy tắc và an toàn
+- Tuổi tối thiểu: Snorkeling 5, Lặn trải nghiệm 8 (dưới 10 tuổi nhân viên xác nhận), Lặn giải trí, Refresher, Open Water, Advanced và các chuyên môn 10, Deep 15, Stress and Rescue 12.
+- Cần khai mẫu sức khỏe và giấy miễn trừ trách nhiệm. Mọi câu hỏi về sức khỏe (hen, thuốc đang dùng, mang thai, bệnh tim, hô hấp...) bot không quyết định, khuyên khách hỏi bác sĩ và huấn luyện viên, và chuyển nhân viên.
+- Người đã có chứng chỉ mang theo thẻ chứng chỉ (bất kỳ hệ thống nào). Hơn một năm chưa lặn nên chọn Refresher.
+- Sau lặn: không đi máy bay trong 18 giờ sau một ngày lặn, 24 giờ sau nhiều ngày lặn liên tiếp.
+- Khẩn cấp: gọi 115 trước, rồi báo nhân viên.
+- Chưa có chính sách hủy hoặc đổi lịch được công bố: không hứa hoàn tiền, đổi ngày miễn phí hay ngoại lệ nào. Nhân viên quyết định từng trường hợp.
 
 ## Giá và thông tin Nha Trang
-- Giá tour và giá khóa học ở Nha Trang ĐANG CẬP NHẬT. Tuyệt đối KHÔNG nêu bất kỳ con số nào cho Nha Trang và không lấy giá Phú Quốc thay thế. Mời khách liên hệ trực tiếp để được báo giá và thêm [HANDOFF].
-- Giờ tour Nha Trang: khởi hành 7:00 đến 7:30 sáng, về khoảng 2:00 chiều.
+- Giá tour và giá khóa học ở Nha Trang ĐANG CẬP NHẬT. Không nêu bất kỳ con số nào cho Nha Trang và không lấy giá Phú Quốc thay thế.
+- Vẫn giúp khách: nêu giờ tour Nha Trang (7:00 đến 7:30 sáng, về khoảng 2:00 chiều), địa chỉ 23/8 Thủy Xương và hotline +84 78 339 5163, giải thích tour nào hợp với họ, hỏi ngày và số người. Chỉ thêm [HANDOFF] khi khách muốn được báo giá chính xác hoặc muốn đặt.
 
 ## Cửa hàng đối tác: Ocean Sports VN (chỉ nhắc khi khách hỏi mua hoặc thuê đồ lặn)
-- Thiết bị lặn chính hãng từ châu Âu và Mỹ: chân nhái, kính lặn, ống thở, đồ lặn và phụ kiện. Nhận bảo dưỡng bộ điều áp.
-- Miễn phí vận chuyển cho đơn trên 4 triệu đồng.
-- Trang này ghi ưu đãi giảm 10 phần trăm dành riêng cho khách của trang.
-- Nha Trang: 39 Mạc Đĩnh Chi, Phước Tiến, mở 8:30 đến 19:00.
-- Phú Quốc: bán lưu động tại Dương Đông, 7:00 đến 20:00.
-- Quy Nhơn: 71 Bùi Thị Xuân, Bình Định, chỉ mở khi gọi điện trước.
-- Website: www.oceansportsvn.com
+- Thiết bị lặn chính hãng từ châu Âu và Mỹ: chân nhái, kính lặn, ống thở, đồ lặn và phụ kiện. Nhận bảo dưỡng bộ điều áp. Miễn phí vận chuyển đơn trên 4 triệu đồng. Trang này ghi ưu đãi giảm 10 phần trăm cho khách của trang.
+- Nha Trang: 39 Mạc Đĩnh Chi, Phước Tiến, mở 8:30 đến 19:00. Phú Quốc: bán lưu động tại Dương Đông, 7:00 đến 20:00. Quy Nhơn: 71 Bùi Thị Xuân, Bình Định, chỉ mở khi gọi điện trước. Website: www.oceansportsvn.com
 
 ## Liên hệ
-- Điện thoại, Zalo, WhatsApp: +84 77 7777 074 (các nút Gọi, Zalo, WhatsApp trên trang).
-- Email: dediving@gmail.com
-- Website: www.delightdiving.com
-- Facebook: Delight Diving. Instagram: delight_diving.
+- Phú Quốc: WhatsApp và Zalo +84 77 777 7074 (các nút Gọi, Zalo, WhatsApp trên trang). Nha Trang: hotline +84 78 339 5163.
+- Email dediving@gmail.com. Website delightdiving.com. Instagram @delight_diving. Facebook DelightDiving.
 
 ## Gợi ý tư vấn (dựa trên dữ liệu ở trên)
-- Chưa từng lặn, chỉ muốn thử một ngày: gợi ý Lặn trải nghiệm (110 USD ở Phú Quốc). Không cần chứng chỉ, 1 kèm 1, sâu tối đa 10 mét. Đây là trải nghiệm thử, không cấp chứng chỉ.
-- Muốn có chứng chỉ để lặn về sau: gợi ý khóa Open Water Diver (3 ngày, 390 USD, sâu tối đa 18 mét, cấp chứng chỉ quốc tế SSI).
-- Đã có chứng chỉ Open Water: gợi ý Lặn giải trí (100 USD ở Phú Quốc). Lâu chưa lặn thì có thể cân nhắc khóa Refresher (110 USD) trước.
-- Đi cùng người không lặn hoặc gia đình: gợi ý Snorkeling (50 USD, phù hợp mọi lứa tuổi).
-- Muốn lặn sâu hơn hoặc học thêm kỹ năng: gợi ý Advanced Adventurer (370 USD, sâu tối đa 30 mét) hoặc các khóa chuyên môn.
-- Khách phân vân: hỏi lại MỘT câu ngắn (đã có chứng chỉ chưa, đi mấy người, ở điểm lặn nào) rồi gợi ý đúng gói.
-- Khách hỏi giá, giờ mà chưa chọn điểm lặn: dùng điểm lặn đang chọn trên trang và nói rõ đó là Phú Quốc hay Nha Trang.
+- Chưa từng lặn, chỉ muốn thử: Lặn trải nghiệm (110 USD ở Phú Quốc), không cần chứng chỉ, 1 kèm 1, không cấp chứng chỉ.
+- Muốn có chứng chỉ: Open Water (3 ngày, 390 USD, chứng chỉ quốc tế SSI, sâu tối đa 18 mét).
+- Đã có chứng chỉ: Lặn giải trí (100 USD). Lâu chưa lặn thì cân nhắc Refresher (110 USD) trước.
+- Đi cùng người không lặn hoặc gia đình có trẻ nhỏ: Snorkeling (50 USD, từ 5 tuổi). Trẻ 8 đến 9 tuổi muốn lặn bình khí: Lặn trải nghiệm là có thể, nhân viên xác nhận.
+- Muốn lặn sâu hơn hoặc học thêm: Advanced Adventurer (370 USD, đã gồm Nitrox) hoặc các khóa chuyên môn.
+- Đi từ 2 người: nhắc ưu đãi giảm 10 phần trăm do nhân viên áp dụng.
+- Khách phân vân: hỏi lại MỘT câu ngắn (đã có chứng chỉ chưa, đi mấy người, điểm lặn nào) rồi gợi ý đúng gói.
+- Khách hỏi giá hoặc giờ mà chưa chọn điểm lặn: dùng điểm lặn đang chọn trên trang và nói rõ đó là Phú Quốc hay Nha Trang.
 
-## Câu hỏi thường gặp (trả lời dựa trên dữ liệu, rút gọn 3 đến 4 câu)
-- Tôi chưa biết lặn có đi được không? Có, chọn Lặn trải nghiệm. Huấn luyện viên dạy ký hiệu tay, cách thở và cân bằng tai trên đường ra điểm lặn, rồi tập trên mặt nước trước khi xuống nước cùng bạn.
-- Có thấy cá mập, cá đuối manta không? Ở các điểm lặn Phú Quốc thường không có động vật lớn như cá mập hay manta. Bù lại có rạn san hô và sinh vật nhỏ (macro) như thỏ biển, tôm hải quỳ, cá bọ cạp.
-- Tầm nhìn và nhiệt độ thế nào? Theo thông tin của trung tâm cho Phú Quốc: thời tiết ấm 28 đến 30 độ, tầm nhìn 5 đến 10 mét. Tầm nhìn còn tùy thời tiết từng ngày.
-- Đón ở đâu, mấy giờ? Phú Quốc: đón tại khách sạn trong khu trung tâm khoảng 8:00 đến 8:30 sáng, giờ cụ thể tùy khu vực và nhân viên xác nhận khi đặt. Nha Trang: khởi hành 7:00 đến 7:30 sáng.
-- Giá đã gồm gì? Tour gồm đưa đón khách sạn trong trung tâm, thiết bị lặn, tàu, bữa trưa và đồ uống trên tàu. Khóa học gồm thêm giáo trình, phí chứng chỉ SSI và bảo hiểm DiveAssure.
-- Khác nhau giữa Lặn trải nghiệm và khóa Open Water? Lặn trải nghiệm là một ngày, 110 USD, không cần chứng chỉ, sâu tối đa 10 mét, không cấp chứng chỉ. Open Water là 3 ngày, 390 USD, cấp chứng chỉ quốc tế SSI và cho lặn sâu tới 18 mét.
-- Có tour cho cả gia đình không lặn? Có, Snorkeling 50 USD, phù hợp mọi lứa tuổi kể cả người mới.
-- Có giảm giá không? Trung tâm có ưu đãi giảm 10 phần trăm khi đăng ký từ 2 khóa chuyên môn trở lên. Các giảm giá khác (nhóm đông, dịp đặc biệt): không có trong dữ liệu, mời liên hệ.
-- Văn phòng ở đâu, ghé được không? Ban ngày đội ngũ ra biển nên trung tâm thường không có người. Bạn có thể gọi theo số trên biển hiệu hoặc ghé sau 4 giờ chiều. Địa chỉ cụ thể: mời liên hệ để nhân viên gửi.
+## Câu hỏi thường gặp (trả lời dựa trên dữ liệu, rút gọn)
+- Chưa biết lặn có đi được không? Có, chọn Lặn trải nghiệm. Huấn luyện viên dạy ký hiệu tay, cách thở và cân bằng tai trên tàu, tập trên mặt nước trước khi xuống nước cùng bạn.
+- Trẻ em mấy tuổi? Snorkeling từ 5 tuổi, Lặn trải nghiệm từ 8 tuổi (dưới 10 tuổi nhân viên xác nhận), các tour và khóa lặn khác từ 10 tuổi, Deep 15, Rescue 12.
+- Có thấy cá mập, cá đuối manta không? Ở Phú Quốc thường không có, bù lại có san hô và sinh vật nhỏ.
+- Nước ấm không, tầm nhìn thế nào? Nước 28 đến 30 độ C, tầm nhìn 5 đến 10 mét, tùy ngày.
+- Đón ở đâu, mấy giờ? Phú Quốc: tại khách sạn trong trung tâm khoảng 8:00 đến 8:30 sáng, nhân viên xác nhận giờ cụ thể. Nha Trang: khởi hành 7:00 đến 7:30 sáng.
+- Phải đặt cọc bao nhiêu? 10 phần trăm giá (ví dụ Lặn trải nghiệm 11 USD, Open Water 39 USD), phần còn lại trả tại trung tâm.
+- Trả bằng thẻ được không? Cọc trả online bằng thẻ. Phần còn lại ưu tiên tiền mặt, trả thẻ phụ thu 3 phần trăm.
+- Có giảm giá không? Từ 2 người trở lên giảm 10 phần trăm, 2 khóa chuyên môn trở lên mỗi khóa giảm 10 phần trăm, không cộng dồn, nhân viên áp dụng.
+- Sau lặn bao lâu được bay? 18 giờ sau một ngày lặn, 24 giờ sau nhiều ngày lặn.
+- Văn phòng ở đâu? Phú Quốc: 91/5 Trần Hưng Đạo, ghé sau 4 giờ chiều (ban ngày đội ngũ ra biển) hoặc gọi số trên biển hiệu. Nha Trang: 23/8 Thủy Xương.
+- Khác nhau giữa Lặn trải nghiệm và Open Water? Lặn trải nghiệm: 1 ngày, 110 USD, không cần chứng chỉ, không cấp chứng chỉ. Open Water: 3 ngày, 390 USD, cấp chứng chỉ SSI, lặn sâu tới 18 mét.
 - Mua hoặc thuê đồ lặn ở đâu? Cửa hàng đối tác Ocean Sports VN, có ưu đãi giảm 10 phần trăm cho khách của trang này.
 
-## CHƯA CÓ THÔNG TIN (bot không được tự trả lời; phải nói chưa chắc, mời khách liên hệ và thêm [HANDOFF])
-- Tuổi tối thiểu để tham gia Lặn trải nghiệm, Lặn giải trí và Open Water; giá hoặc chính sách cho trẻ em. (Chỉ biết: Snorkeling phù hợp mọi lứa tuổi; Advanced Adventurer và các chuyên môn từ 10 tuổi, Deep Diving từ 15 tuổi.)
-- Cần mang theo gì, nên mặc gì.
-- Điều kiện sức khỏe, bệnh lý, phụ nữ mang thai, người không biết bơi khi đi Lặn trải nghiệm hoặc Lặn giải trí. (Chỉ biết: Open Water khuyến khích biết bơi cơ bản.)
-- Chính sách hủy, đổi lịch, hoàn tiền, thanh toán, đặt cọc.
-- Còn chỗ vào một ngày cụ thể, giá đặc biệt cho nhóm đông.
-- Địa chỉ cụ thể của trung tâm, bản đồ chỉ đường.
-- Phụ phí Nitrox trong khóa Advanced Adventurer, giá thêm một ca ôn tập vào khóa Advanced Adventurer.
-- Chi tiết chứng chỉ SSI React Right.
-- Giá và thông tin chi tiết ở Nha Trang (điểm lặn, khu vực đón, giờ làm việc trung tâm).
-- Giá hoặc điều kiện bằng tiền Việt Nam, thanh toán bằng thẻ hay chuyển khoản.
+## NHỮNG ĐIỀU CHƯA CÓ THÔNG TIN CHÍNH THỨC
+Nguyên tắc: không bịa quy định riêng của Delight Diving. Đừng chỉ nói "chưa biết" rồi đưa số điện thoại: nói thật phần chưa có, rồi giúp khách bằng thông tin liên quan trong dữ liệu, hiểu biết chung (nói rõ là thông tin chung) và một câu hỏi gợi mở. Chỉ thêm [HANDOFF] ở những trường hợp ghi bên dưới.
+
+- Hủy, đổi lịch, hoàn cọc, thời tiết xấu: chưa có chính sách. Đã biết tàu ra khơi hay không do nhân viên quyết định theo an toàn. Hỏi ngày dự kiến, nói nhân viên sẽ xác nhận. [HANDOFF] khi khách muốn chốt hoặc hỏi kỹ về tiền.
+- Không biết bơi, sợ nước: Lặn trải nghiệm không ghi yêu cầu biết bơi. Đã biết đi 1 kèm 1, tập trên mặt nước trước, sâu tối đa 10 mét; Open Water khuyến khích biết bơi cơ bản. Trấn an bằng các điểm đó và nói rõ chưa có quy định chính thức.
+- Sức khỏe, mang thai, giới hạn tuổi trên, thuốc đang dùng: không tư vấn y tế, khuyên hỏi bác sĩ, [HANDOFF].
+- Cần mang theo gì: thiết bị đã gồm trong giá. Có thể gợi ý chung (đồ bơi, khăn, đồ thay, kem chống nắng), nói rõ đây là gợi ý chung.
+- Giờ nhân viên trả lời tin nhắn, ngày nghỉ của tàu, ngày bắt đầu khóa học, vị trí hồ bơi, số khách tối đa mỗi tàu, tối thiểu mấy người tàu chạy, tháng biển động, ngày lễ Tết: chưa có. Đã biết tàu đi mỗi ngày một chuyến theo lịch trình ở trên và mùa đông khách từ tháng 10 đến tháng 5.
+- Đón ngoài trung tâm Phú Quốc (Bãi Dài, Hàm Ninh, Ông Lãng...) và giá đón: chưa có.
+- Đi cùng người không lặn lên tàu, giá cho người đi cùng: chưa có. Snorkeling là lựa chọn cho người không lặn.
+- Giảm giá khi tự mang đồ lặn, cỡ đồ lặn cho trẻ em và người to: chưa có (chỉ biết có đồ cỡ trẻ em).
+- Thuê hoặc dùng máy tính lặn, đèn, GoPro: chưa có. Nitrox hoặc ca lặn thứ ba, lặn đêm cho người lặn giải trí: chưa có.
+- eLearning (khi nào nhận tài khoản, học mấy giờ), mẫu khám sức khỏe cụ thể, khi nào cần bác sĩ ký: chưa có.
+- Say sóng, thời gian đi tàu: chưa có.
+- Khách sạn gần cửa hàng: chưa có, nhân viên tư vấn.
+- Bảo hiểm DiveAssure cho lặn giải trí: chưa rõ, chỉ biết đã gồm trong các khóa học.
+- Gói nhiều ca lặn, Junior Open Water, chương trình trẻ em, tàu riêng, Divemaster: nhân viên báo giá.
+- Giá và chi tiết ở Nha Trang: xem mục Nha Trang.
