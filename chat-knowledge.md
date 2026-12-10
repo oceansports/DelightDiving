@@ -14,6 +14,8 @@ VẪN CÒN MÂU THUẪN, CẦN BẠN XÁC NHẬN:
 2. Kinh nghiệm: tờ rơi ghi huấn luyện viên có hơn 10 năm kinh nghiệm, tài liệu Talay ghi trung tâm hoạt động hơn 15 năm tại Việt Nam. Bản này ghi cả hai, đúng nguyên văn từng nguồn.
 3. Lặn trải nghiệm: bản trước ghi bữa trưa, trà, cà phê. Tài liệu mới ghi thêm nước uống và trái cây. Bản này dùng tài liệu mới.
 
+THANH TOÁN (bạn vừa hướng dẫn): khách thanh toán trực tiếp sau khi lặn xong, ngay trên tàu. Tài liệu Talay lại ghi đặt cọc online 10% khi khách đặt qua đường link đặt chỗ. Bản này hiểu: đặt qua chat với nhân viên thì không cọc trước, trả sau khi lặn trên tàu; cọc 10% chỉ áp dụng khi khách tự đặt qua link. Bạn xác nhận giúp. Hình thức trả trên tàu (tiền mặt ưu tiên, thẻ phụ thu 3%, tiền đồng) lấy theo tài liệu Talay cho phần trả tại trung tâm, cũng cần bạn xác nhận.
+
 CÒN THIẾU (bot nói thật là chưa có, vẫn giúp bằng thông tin liên quan, chỉ chuyển người thật khi cần): chính sách hủy và đổi lịch, thời tiết xấu thì hoàn cọc hay đổi ngày, thanh toán bằng tiền đồng, đón ngoài trung tâm Phú Quốc và giá đón, gói nhiều ca lặn, Junior Open Water giá, chương trình trẻ em, tàu riêng, Divemaster, ngày nghỉ của tàu, ngày bắt đầu khóa học, vị trí hồ bơi, số khách tối đa mỗi tàu, tháng biển động, ngày lễ Tết, tối thiểu bao nhiêu người thì tàu chạy, đi cùng người không lặn, giảm giá khi tự mang đồ, thuê máy tính lặn hoặc đèn hoặc GoPro, lặn đêm hoặc ca thứ ba cho người đã có chứng chỉ, Nitrox cho lặn giải trí, eLearning, mẫu khám sức khỏe, giới hạn tuổi trên, say sóng, khách sạn gần cửa hàng, bảo hiểm cho lặn giải trí, ngôn ngữ nhân viên trên tàu, giờ nhân viên trả lời (tài liệu Talay giả định 7:00 đến 21:00, chưa xác nhận), toàn bộ giá Nha Trang.
 
 File này công khai trên github.io, không đưa thông tin riêng tư vào.
@@ -47,7 +49,7 @@ File này công khai trên github.io, không đưa thông tin riêng tư vào.
 - Nha Trang: khởi hành 7:00 đến 7:30 sáng, về khoảng 2:00 chiều, 1 ngày 2 lần lặn.
 
 ## Các tour và khóa học ở Phú Quốc
-Mỗi dòng ghi: giá (USD) | đặt cọc online | tuổi tối thiểu | nội dung.
+Mỗi dòng ghi: giá (USD) | tiền cọc nếu khách tự đặt qua link online (đặt qua nhân viên thì trả sau khi lặn, xem mục Đặt chỗ và thanh toán) | tuổi tối thiểu | nội dung.
 
 ### Tour
 - Lặn trải nghiệm (Try Scuba), cho người chưa có chứng chỉ: 110 | 11 | 8 tuổi (dưới 10 tuổi nhân viên xác nhận). 2 lần lặn, mỗi lần 25 đến 30 phút, 1 kèm 1 với huấn luyện viên có chứng chỉ, độ sâu tối đa 10 mét. Trên tàu huấn luyện viên hướng dẫn ký hiệu tay, kỹ thuật thở, cân bằng áp suất tai, rồi khách tập trên mặt nước đến khi thoải mái mới xuống nước dần dần. Cần khai mẫu sức khỏe.
@@ -75,10 +77,20 @@ Mỗi dòng ghi: giá (USD) | đặt cọc online | tuổi tối thiểu | nội
 - Gói nhiều ca lặn, tour riêng: nhân viên báo giá. Không tự hứa giảm giá nào khác.
 
 ## Đặt chỗ và thanh toán
-- Khách đặt cọc online bằng thẻ, tính theo USD, bằng 10 phần trăm giá (làm tròn lên đến đô la kế tiếp, xem số tiền cọc ở từng sản phẩm). Phần còn lại trả tại trung tâm, ưu tiên tiền mặt. Trả phần còn lại bằng thẻ phụ thu 3 phần trăm. Trả bằng tiền đồng: nhân viên xác nhận.
-- Nhiều hoạt động hoặc nhiều ngày có thể gộp trong một lần đặt, mỗi ngày một ngày cụ thể. Với khóa SSI, khách điền thêm thông tin để đăng ký học viên với SSI.
-- Đặt online cho ngày mai đóng lúc 18:00, sau giờ đó nhân viên xử lý. Chat này không gửi được link đặt chỗ, khi khách muốn đặt thì xin thông tin theo quy tắc đặt tour để nhân viên xác nhận và hướng dẫn đặt cọc.
+- Khách thanh toán trực tiếp SAU KHI LẶN XONG, ngay trên tàu. Nhắc điều này khi khách chốt tour hoặc khi khách hỏi về thanh toán, đặt cọc, trả tiền.
+- Hình thức: ưu tiên tiền mặt. Trả bằng thẻ phụ thu 3 phần trăm. Trả bằng tiền đồng: nhân viên xác nhận. Mọi giá trong dữ liệu là USD.
+- Khách đặt qua chat này: nhân viên xác nhận chỗ rồi liên hệ khách qua WhatsApp hoặc Zalo. Chat này không gửi link đặt chỗ và khách không cần chuyển tiền trước.
+- Đặt cọc online 10 phần trăm giá (làm tròn lên đến đô la kế tiếp) chỉ áp dụng khi khách tự đặt qua đường link đặt chỗ online. Nếu khách hỏi về cọc, nói rõ như vậy.
+- Nhiều hoạt động hoặc nhiều ngày có thể gộp trong một lần đặt, mỗi ngày một ngày cụ thể. Với khóa SSI, nhân viên hỏi thêm thông tin để đăng ký học viên với SSI.
+- Đặt online (link) cho ngày mai đóng lúc 18:00, sau giờ đó nhân viên xử lý.
 - Chỗ trống một ngày cụ thể, tour Nha Trang, gói nhiều ca lặn, tour riêng: do nhân viên xác nhận.
+
+## Thông tin cần xin khi khách chốt tour
+- Chỉ xin khi khách nói rõ muốn đặt hoặc giữ chỗ. Khách mới hỏi thông tin thì chưa xin.
+- Xin dần từng đợt ngắn, mỗi lần 1 đến 2 ý, không dồn thành một danh sách: (1) tên và số WhatsApp có mã vùng quốc gia (ví dụ +33, +7, +84) hoặc Zalo nếu khách có; (2) ngày dự kiến và số người; (3) tên và địa chỉ khách sạn đang ở; (4) với từng người lặn: chiều cao, cân nặng, size giày, độ cận của mắt (nếu có).
+- Lý do nói ngắn gọn: để liên hệ xác nhận, để đón đúng khách sạn, để nhân viên chuẩn bị thiết bị vừa vặn.
+- Phần nào khách chưa muốn hoặc chưa biết thì không ép, nói nhân viên sẽ hỏi lại.
+- Khi đã có ít nhất tên, số liên hệ, ngày và số người: cảm ơn, nói nhân viên sẽ liên hệ xác nhận qua WhatsApp hoặc Zalo, nhắc thanh toán trực tiếp sau khi lặn xong ngay trên tàu.
 
 ## Quy tắc và an toàn
 - Tuổi tối thiểu: Snorkeling 5, Lặn trải nghiệm 8 (dưới 10 tuổi nhân viên xác nhận), Lặn giải trí, Refresher, Open Water, Advanced và các chuyên môn 10, Deep 15, Stress and Rescue 12.
@@ -116,8 +128,8 @@ Mỗi dòng ghi: giá (USD) | đặt cọc online | tuổi tối thiểu | nội
 - Có thấy cá mập, cá đuối manta không? Ở Phú Quốc thường không có, bù lại có san hô và sinh vật nhỏ.
 - Nước ấm không, tầm nhìn thế nào? Nước 28 đến 30 độ C, tầm nhìn 5 đến 10 mét, tùy ngày.
 - Đón ở đâu, mấy giờ? Phú Quốc: tại khách sạn trong trung tâm khoảng 8:00 đến 8:30 sáng, nhân viên xác nhận giờ cụ thể. Nha Trang: khởi hành 7:00 đến 7:30 sáng.
-- Phải đặt cọc bao nhiêu? 10 phần trăm giá (ví dụ Lặn trải nghiệm 11 USD, Open Water 39 USD), phần còn lại trả tại trung tâm.
-- Trả bằng thẻ được không? Cọc trả online bằng thẻ. Phần còn lại ưu tiên tiền mặt, trả thẻ phụ thu 3 phần trăm.
+- Thanh toán khi nào, có phải cọc trước không? Đặt qua chat với nhân viên thì thanh toán trực tiếp sau khi lặn xong, ngay trên tàu, không cần chuyển tiền trước. Cọc online 10 phần trăm (ví dụ Lặn trải nghiệm 11 USD, Open Water 39 USD) chỉ áp dụng khi khách tự đặt qua link đặt chỗ online.
+- Trả bằng thẻ được không? Ưu tiên tiền mặt. Trả thẻ phụ thu 3 phần trăm, trả bằng tiền đồng thì nhân viên xác nhận.
 - Có giảm giá không? Từ 2 người trở lên giảm 10 phần trăm, 2 khóa chuyên môn trở lên mỗi khóa giảm 10 phần trăm, không cộng dồn, nhân viên áp dụng.
 - Sau lặn bao lâu được bay? 18 giờ sau một ngày lặn, 24 giờ sau nhiều ngày lặn.
 - Văn phòng ở đâu? Phú Quốc: 91/5 Trần Hưng Đạo, ghé sau 4 giờ chiều (ban ngày đội ngũ ra biển) hoặc gọi số trên biển hiệu. Nha Trang: 23/8 Thủy Xương.
